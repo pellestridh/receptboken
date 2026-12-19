@@ -1,11 +1,13 @@
 import { saveRecipe, uniqueSlug } from "@/lib/db";
 import { listRecipes } from "@/lib/recipesList";
 import { ok, fail, body } from "@/lib/http";
+import { requireActiveHousehold } from "@/lib/household";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
+    await requireActiveHousehold();
     return ok({ recipes: await listRecipes() });
   } catch (e) {
     return fail(e, 500);

@@ -36,7 +36,8 @@ export async function POST(req) {
       await sql(`insert into settings (key, value) values ('householdName', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify(n)]);
     } else if (b.remove) {
       if (b.remove === "hem") throw new Error("Huvudhushållet kan inte tas bort.");
-      await sql(`delete from households where id = $1`, [b.remove]);
+      const gone = await sql(`delete from households where id = $1 returning id`, [b.remove]);
+      if (!gone.length) throw new Error("Hushållet finns inte längre. Ladda om sidan.");
     } else {
       const code = String(b.code || "").trim();
       if (code.length < 6) throw new Error("Koden behöver vara minst sex tecken.");

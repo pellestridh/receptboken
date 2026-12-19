@@ -15,7 +15,14 @@ export default function Households() {
   const [admin, setAdmin] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [adminIn, setAdminIn] = useState("");
-  useEffect(() => { try { const a = sessionStorage.getItem("rb-admin"); if (a) { setAdmin(a); setUnlocked(true); } } catch {} }, []);
+  // En sparad administratörskod kontrolleras innan listan låses upp, så att en gammal kod inte ger tysta fel.
+  useEffect(() => {
+    let a = null; try { a = sessionStorage.getItem("rb-admin"); } catch {}
+    if (!a) return;
+    api("/api/households", { method: "POST", json: { check: true, admin: a } })
+      .then((x) => { setD(x); setAdmin(a); setUnlocked(true); })
+      .catch(() => { try { sessionStorage.removeItem("rb-admin"); } catch {} });
+  }, []);
   const unlock = (e) => {
     e.preventDefault();
     api("/api/households", { method: "POST", json: { check: true, admin: adminIn } })
@@ -25,7 +32,14 @@ export default function Households() {
   useEffect(() => { api("/api/households").then(setD).catch(() => {}); }, []);
   if (!d) return null;
   const me = d.households.find((h) => h.id === d.current);
-  const act = (json, msg) => api("/api/households", { method: "POST", json: { ...json, admin } }).then((x) => { setD(x); toast(msg); }).catch((e) => toast(e.message));
+  const act = (json, msg) => api("/api/households", { method: "POST", json: { ...json, admin } })
+    .then((x) => { setD(x); toast(msg); })
+    .catch((e) => {
+      // Fel administratörskod: lås igen så att koden kan skrivas in på nytt.
+      if (/administratörskod/i.test(e.message)) { setUnlocked(false); setAdmin(""); try { sessionStorage.removeItem("rb-admin"); } catch {} }
+      toast(e.message);
+      throw e;
+    });
 
   return (
     <div className="panel">
@@ -47,7 +61,7 @@ export default function Households() {
       )}
       {d.current === "hem" && unlocked && (
         <>
-          <form className="arow" onSubmit={(e) => { e.preventDefault(); act({ homeName: e.target.hn.value }, "Namnet är sparat"); }}>
+          <form className="arow" onSubmit={(e) => { e.preventDefault(); act({ homeName: e.target.hn.value }, "Namnet är sparat").catch(() => {}); }}>
             <input name="hn" className="tin" style={{ maxWidth: "16rem" }} defaultValue={me?.name} placeholder="Ert hushålls namn" aria-label="Ert hushålls namn" />
             <button className="btn ghost" type="submit">Spara namnet</button>
           </form>
@@ -56,23 +70,30 @@ export default function Households() {
             {d.households.filter((h) => h.id !== "hem").map((h) => (
               <li key={h.id} className="hhrow">
                 <b>{h.name}</b>
-                <form className="arow" onSubmit={(e) => { e.preventDefault(); act({ id: h.id, code: newCode[h.id] }, "Ny kod sparad").then(() => setNewCode({ ...newCode, [h.id]: "" })); }}>
+                <form className="arow" onSubmit={(e) => { e.preventDefault(); act({ id: h.id, code: newCode[h.id] }, "Ny kod sparad").then(() => setNewCode({ ...newCode, [h.id]: "" })).catch(() => {}); }}>
                   <input className="tin" style={{ maxWidth: "11rem" }} value={newCode[h.id] || ""} onChange={(e) => setNewCode({ ...newCode, [h.id]: e.target.value })} placeholder="Ny kod" />
                   <button className="btn ghost" type="submit" disabled={!newCode[h.id]}>Byt kod</button>
-                  {arm === h.id
-                    ? <button className="link" type="button" onClick={() => act({ remove: h.id }, `${h.name} är borttaget`)}>Tryck igen för att ta bort</button>
-                    : <button className="link" type="button" onClick={() => { setArm(h.id); setTimeout(() => setArm(null), 4000); }}>Ta bort</button>}
+                  {arm !== h.id && <button className="link" type="button" onClick={() => setArm(h.id)}>Ta bort hushållet</button>}
                 </form>
+                {arm === h.id && (
+                  <div className="hhconfirm">
+                    <p><b>Ta bort {h.name}?</b> De loggas ut och kan inte logga in igen, och hushållet försvinner från listan och från Dela. Deras recept och anteckningar sparas, så om ni lägger till hushållet igen med samma namn finns allt kvar.</p>
+                    <div className="arow">
+                      <button className="btn danger" type="button" onClick={() => act({ remove: h.id }, `${h.name} är borttaget`).then(() => setArm(null)).catch(() => {})}>Ta bort {h.name}</button>
+                      <button className="btn ghost" type="button" onClick={() => setArm(null)}>Avbryt</button>
+                    </div>
+                  </div>
+                )}
               </li>
             ))}
             {d.households.length < 2 && <li className="muted">Inga andra hushåll än.</li>}
           </ul>
-          <form className="arow" onSubmit={(e) => { e.preventDefault(); act({ name, code }, `${name} är tillagt`).then(() => { setName(""); setCode(""); }); }}>
+          <form className="arow" onSubmit={(e) => { e.preventDefault(); act({ name, code }, `${name} är tillagt`).then(() => { setName(""); setCode(""); }).catch(() => {}); }}>
             <input className="tin" style={{ maxWidth: "14rem" }} value={name} onChange={(e) => setName(e.target.value)} placeholder="Namn, till exempel Filip och My" />
             <input className="tin" style={{ maxWidth: "11rem" }} value={code} onChange={(e) => setCode(e.target.value)} placeholder="Deras familjekod" />
             <button className="btn" type="submit" disabled={!name.trim() || code.trim().length < 6}>Lägg till hushåll</button>
           </form>
-          <p className="hint">Koden är minst sex tecken. Ge den till dem, så loggar de in med den på receptboken-six.vercel.app. Ta bort eller byt kod stoppar nya inloggningar med den gamla koden. Enheter som redan är inloggade fortsätter att fungera, och hushållets recept ligger kvar.</p>
+          <p className="hint">Koden är minst sex tecken. Ge den till dem, så loggar de in med den på receptboken-six.vercel.app. Byt kod stoppar nya inloggningar med den gamla koden.</p>
         </>
       )}
     </div>
