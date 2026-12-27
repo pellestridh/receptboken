@@ -1,5 +1,5 @@
 "use client";
-import { realMay } from "@/lib/allergenFilter";
+import { realMay, realHits } from "@/lib/allergenFilter";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 
@@ -26,7 +26,8 @@ export default function Allergens({ id, allergens: initial, allergies, onChange 
   }, [id, initial, key]);
 
   if (!a) return busy ? <span className="tag muted-tag"><span className="spinner" />Kontrollerar allergener</span> : null;
-  const hits = [...new Set((a.hits || []).map((h) => h.allergen))];
+  const hitList = realHits(a.hits);
+  const hits = [...new Set(hitList.map((h) => h.allergen))];
   const mayList = realMay(a.mayContain);
   const may = [...new Set(mayList.map((h) => h.allergen))];
   return (
@@ -34,7 +35,7 @@ export default function Allergens({ id, allergens: initial, allergies, onChange 
       {hits.length > 0 && (
         <details className="atag danger">
           <summary>Innehåller {hits.join(" och ")}</summary>
-          <p>{a.hits.map((h) => h.ingredient).join(", ")}. Byt ut innan ni lagar, eller tryck Ändra och be Claude ersätta det.</p>
+          <p>{hitList.map((h) => h.ingredient).join(", ")}. Byt ut innan ni lagar, eller tryck Ändra och be Claude ersätta det.</p>
         </details>
       )}
       {may.length > 0 && (
