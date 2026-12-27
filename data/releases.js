@@ -5,7 +5,7 @@ export const RELEASES = [
     news: [],
     nytt: [],
     battre: ["Ta bort ett hushåll med en tydlig bekräftelse som säger vad som händer."],
-    rattat: ["Recept från sajter som stänger ute appen, till exempel ica.se, hämtas av Claude i stället. Går det ändå inte säger appen hur man kopierar texten eller tar en skärmbild.", "Borttagna hushåll loggas ut på de enheter som redan var inloggade.", "En gammal administratörskod som sparats i webbläsaren kontrolleras, och appen ber om koden igen i stället för att tyst misslyckas."] },
+    rattat: ["Sidan Dela från Safari, om genvägen, gick inte att öppna. Nu fungerar den och adresserna har en Kopiera-knapp.", "Recept från sajter som stänger ute appen, till exempel ica.se, hämtas av Claude i stället. Går det ändå inte säger appen hur man kopierar texten eller tar en skärmbild.", "Borttagna hushåll loggas ut på de enheter som redan var inloggade.", "En gammal administratörskod som sparats i webbläsaren kontrolleras, och appen ber om koden igen i stället för att tyst misslyckas."] },
   { version: "1.8", date: "2026-11-05", title: "Mer som en riktig app",
     news: [
       "På telefonen ligger Recept, Meny, Inköp, Dryck och Mer nu längst ner med ikoner, som i en vanlig app.",

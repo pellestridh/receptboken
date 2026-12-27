@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import CopyField from "@/components/CopyField";
 
 export const dynamic = "force-dynamic";
 
@@ -22,15 +23,16 @@ export default function Shortcut() {
           <li>Lägg till åtgärden <b>Hämta innehåll från URL</b>. Som URL skriver du adressen nedan, och efter <code>url=</code> lägger du in variabeln <b>Genvägsindata</b>.</li>
           <li>Lägg till åtgärden <b>Visa resultat</b>, så ser du när receptet är inläst.</li>
         </ol>
-        <label className="fld"><span>Adress till genvägen</span>
-          <input className="tin" readOnly value={key ? `${base}/api/shortcut?key=${key}&url=` : "SHORTCUT_KEY är inte satt i Vercel än"} onFocus={(e) => e.target.select()} />
-        </label>
+        <div className="fld"><span>Adress till genvägen</span>
+          <CopyField value={key ? `${base}/api/shortcut?key=${key}&url=` : "SHORTCUT_KEY är inte satt i Vercel än"} disabled={!key} />
+        </div>
         <p className="hint">Receptet läses in i bakgrunden, det tar runt en minut. Sedan ligger det överst i Receptboken och väntar på att du granskar och sparar det. Adressen innehåller er nyckel, så dela den inte med andra.</p>
       </div>
 
       <div className="panel">
         <h2 style={{ fontSize: "1.4rem" }}>Enklare variant</h2>
-        <p className="hint">Vill du hellre se inläsningen direkt: använd åtgärden <b>Öppna URL:er</b> i stället, med adressen <code>{base}/nytt?url=</code> följd av Genvägsindata. Då öppnas Receptboken i Safari och läser in receptet medan du tittar. Första gången behöver du logga in i Safari.</p>
+        <p className="hint">Vill du hellre se inläsningen direkt: använd åtgärden <b>Öppna URL:er</b> i stället, med adressen nedan följd av Genvägsindata. Då öppnas Receptboken i Safari och läser in receptet medan du tittar. Första gången behöver du logga in i Safari.</p>
+        <div className="fld"><span>Adress för enklare varianten</span><CopyField value={`${base}/nytt?url=`} /></div>
       </div>
     </div>
   );
