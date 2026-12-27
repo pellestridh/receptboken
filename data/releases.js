@@ -2,9 +2,13 @@
 // skrivna för användaren. Nytt, Bättre och Rättat visas under Om Receptboken.
 export const RELEASES = [
   { version: "1.9", date: "2026-12-27", title: "Ta bort hushåll och recept från ICA",
-    news: [],
+    news: [
+      "Inspiration till andra hushåll visar bara recept ni gett 4 eller 5 stjärnor.",
+      "Recept med amerikanska mått, som cups, ounces och Fahrenheit, räknas om till svenska mått.",
+      "Recept från ica.se går att lägga till med länk.",
+    ],
     nytt: [],
-    battre: ["Ta bort ett hushåll med en tydlig bekräftelse som säger vad som händer."],
+    battre: ["Ta bort ett hushåll med en tydlig bekräftelse som säger vad som händer.", "Inspiration till andra hushåll visar bara recept ni gett 4 eller 5 stjärnor. Dela på ett recept fungerar som förut.", "Recept med amerikanska och engelska mått räknas om till svenska: cups till dl, ounces och pounds till gram, Fahrenheit till grader Celsius och amerikanska varunamn till svenska."],
     rattat: ["Varningar för cashew och pistage visas bara när rätten verkligen innehåller dem eller ospecificerade nötter. Jordnötter, mandel, hasselnötter och valnötter räknas inte, och det gäller även recept som redan är kontrollerade.", "Sidan Dela från Safari, om genvägen, gick inte att öppna. Nu fungerar den och adresserna har en Kopiera-knapp.", "Recept från sajter som stänger ute appen, till exempel ica.se, hämtas av Claude i stället. Går det ändå inte säger appen hur man kopierar texten eller tar en skärmbild.", "Borttagna hushåll loggas ut på de enheter som redan var inloggade.", "En gammal administratörskod som sparats i webbläsaren kontrolleras, och appen ber om koden igen i stället för att tyst misslyckas."] },
   { version: "1.8", date: "2026-11-05", title: "Mer som en riktig app",
     news: [

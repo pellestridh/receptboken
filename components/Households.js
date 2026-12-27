@@ -47,7 +47,7 @@ export default function Households() {
       <p className="hint">Du är inloggad i <b>{me?.name || d.current}</b>. Varje hushåll har egen familjekod, egna recept, menyer, inköpslista, allergier och provningar. Recept kan kopieras mellan hushåll med Dela på receptet.</p>
       <label className="toggle">
         <input type="checkbox" checked={!!settings.shareInspiration} onChange={(e) => saveSettings({ shareInspiration: e.target.checked }).then(() => toast(e.target.checked ? "Era recept syns nu som inspiration" : "Era recept visas inte längre för andra")).catch((x) => toast(x.message))} />
-        <span><b>Visa våra recept som inspiration</b><br /><span className="muted">De andra hushållen kan läsa era recept och spara kopior. Anteckningar, menyer och inköpslista syns aldrig.</span></span>
+        <span><b>Visa våra recept som inspiration</b><br /><span className="muted">De andra hushållen kan läsa de recept ni gett 4 eller 5 stjärnor och spara kopior. Anteckningar, menyer och inköpslista syns aldrig.</span></span>
       </label>
       {d.current === "hem" && !unlocked && (
         <form className="adminlock" onSubmit={unlock}>
