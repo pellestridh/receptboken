@@ -6,7 +6,7 @@ import { dateSv } from "@/lib/format";
 const NAMES = {
   save_recipe: "Läsa in recept", save_drinks: "Dryckesförslag", save_offers: "Läsa erbjudanden", save_allergens: "Allergenkontroll",
   save_nutrition: "Näringsvärden", save_dishes: "Sortera i fack", save_holidays: "Högtider", save_difficulty: "Nivå",
-  ideas: "Räcker till mer", why: "Varför passade det", explain: "Förklaringar", page_text: "Läsa receptsidor", fix_base: "Rätta huvudråvara",
+  ideas: "Räcker till mer", why: "Varför passade det", explain: "Förklaringar", page_text: "Läsa receptsidor", fix_base: "Rätta huvudråvara", web_fetch: "Hämta låsta receptsidor",
 };
 // Ungefärlig vikt: utdata kostar cirka fem gånger mer än indata, och den snabba modellen cirka en tredjedel.
 const weight = (r) => (r.input + 5 * r.output) * (/haiku/.test(r.model) ? 1 / 3 : 1);

@@ -1,11 +1,11 @@
 // Versionshistoriken. Den översta är den aktuella. "news" är de punkter som visas i nyhetsrutan på startsidan,
 // skrivna för användaren. Nytt, Bättre och Rättat visas under Om Receptboken.
 export const RELEASES = [
-  { version: "1.9", date: "2026-12-19", title: "Ta bort hushåll",
+  { version: "1.9", date: "2026-12-27", title: "Ta bort hushåll och recept från ICA",
     news: [],
     nytt: [],
     battre: ["Ta bort ett hushåll med en tydlig bekräftelse som säger vad som händer."],
-    rattat: ["Borttagna hushåll loggas ut på de enheter som redan var inloggade.", "En gammal administratörskod som sparats i webbläsaren kontrolleras, och appen ber om koden igen i stället för att tyst misslyckas."] },
+    rattat: ["Recept från sajter som stänger ute appen, till exempel ica.se, hämtas av Claude i stället. Går det ändå inte säger appen hur man kopierar texten eller tar en skärmbild.", "Borttagna hushåll loggas ut på de enheter som redan var inloggade.", "En gammal administratörskod som sparats i webbläsaren kontrolleras, och appen ber om koden igen i stället för att tyst misslyckas."] },
   { version: "1.8", date: "2026-11-05", title: "Mer som en riktig app",
     news: [
       "På telefonen ligger Recept, Meny, Inköp, Dryck och Mer nu längst ner med ikoner, som i en vanlig app.",
