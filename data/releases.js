@@ -1,6 +1,18 @@
 // Versionshistoriken. Den översta är den aktuella. "news" är de punkter som visas i nyhetsrutan på startsidan,
 // skrivna för användaren. Nytt, Bättre och Rättat visas under Om Receptboken.
 export const RELEASES = [
+  { version: "1.10", date: "2026-12-30", title: "Ändra recept",
+    news: [
+      "Ändra ingredienser och steg för hand: tryck på Ändra vid Ingredienser, eller Ändra receptet.",
+      "Hämta en del från ett annat recept, till exempel rotselleripurén i stället för kokt potatis. Fungerar både för sparade och nya recept.",
+    ],
+    nytt: [
+      "Ändra ingredienser och steg för hand, en rad per ingrediens eller instruktion, med förhandsvisning direkt.",
+      "Hämta från ett annat recept: Claude lägger in det andra receptets ingredienser och steg på rätt plats och tar bort det som ersätts.",
+      "Ändra med Claude också när ett nytt recept granskas, innan det sparas.",
+    ],
+    battre: ["Flera ändringar med Claude i rad bygger vidare på varandra innan ni sparar."],
+    rattat: [] },
   { version: "1.9", date: "2026-12-27", title: "Ta bort hushåll och recept från ICA",
     news: [
       "Inspiration till andra hushåll visar bara recept ni gett 4 eller 5 stjärnor.",

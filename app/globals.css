@@ -1239,7 +1239,7 @@ body { overscroll-behavior-y: none; }
 @media print { .renamebtn { display: none; } }
 .tags .tagedit { font-size: .85rem; align-self: center; margin-right: .3rem; opacity: .75; }
 @media print { .tagedit { display: none; } }
-#kategorier { scroll-margin-top: 5rem; }
+#kategorier, #for-hand { scroll-margin-top: 5rem; }
 
 /* Ändra mängd direkt i inköpslistan. */
 .sitem .amtbtn { all: unset; cursor: pointer; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; border-bottom: 1px dotted currentColor; justify-self: start; line-height: 1.3; }
@@ -1259,3 +1259,13 @@ table.usage td:nth-child(n+2), table.usage th:nth-child(n+2) { text-align: right
 .hhconfirm { margin: .5rem 0 .3rem; padding: .7rem .8rem; border: 2px solid #C0392B; border-radius: 10px; background: color-mix(in srgb, #C0392B 8%, var(--paper)); }
 .hhconfirm p { margin: 0 0 .6rem; }
 .btn.danger { background: #C0392B; border-color: #C0392B; color: #fff; }
+
+/* Ändra ingredienser och steg för hand. */
+.handedit summary h2 { display: inline; font-size: 1.3rem; }
+.handedit h3 { margin: 1rem 0 .4rem; }
+.hegroup { display: grid; gap: .35rem; margin-bottom: .7rem; }
+.hegroup textarea { font-size: 16px; line-height: 1.45; }
+.ingbox .ingedit { font-size: .9rem; margin: .8rem 0 0; opacity: .8; }
+@media print { .ingedit { display: none; } }
+.ce-other { background: var(--paper2, rgba(0,0,0,.04)); padding: .5rem .7rem; border-radius: 8px; }
+.ce-pick { display: grid; gap: .5rem; margin: .5rem 0; }

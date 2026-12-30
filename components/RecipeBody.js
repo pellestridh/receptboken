@@ -13,7 +13,7 @@ function Note({ note, recipes }) {
   return hit ? <small>{m[1]}<Link href={`/recept/${hit.id}`}>se receptet {hit.title}</Link></small> : <small>{note}</small>;
 }
 
-export default function RecipeBody({ recipe, factor = 1, interactive = false, id, recipes }) {
+export default function RecipeBody({ recipe, factor = 1, interactive = false, id, recipes, editHref }) {
   const { timers, toggleTimer, timerText } = useApp();
   const key = `rb-checks-${id}`;
   const [ck, setCk] = useState({ i: {}, s: {} });
@@ -52,6 +52,7 @@ export default function RecipeBody({ recipe, factor = 1, interactive = false, id
               </ul>
             </div>
           ))}
+          {editHref && <p className="ingedit"><a className="link" href={editHref}>Ändra ingredienser och steg</a></p>}
         </aside>
         <section>
           <ol className="steps">

@@ -7,6 +7,7 @@ import { shrink } from "@/lib/image";
 import { useRecipes } from "@/components/useRecipes";
 import { findDuplicate } from "@/lib/dupes";
 import ReviewForm from "@/components/ReviewForm";
+import ClaudeEdit from "@/components/ClaudeEdit";
 import { useApp } from "@/components/Providers";
 
 const MAX_BYTES = 4 * 1024 * 1024;
@@ -57,6 +58,7 @@ function Importer() {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [draft, setDraft] = useState(null);
+  const [draftVer, setDraftVer] = useState(0);
   const [draftId, setDraftId] = useState(null);
   const [exists, setExists] = useState(null); // { dup, input }
   const [saving, setSaving] = useState(false);
@@ -147,8 +149,13 @@ function Importer() {
 
   if (draft) {
     const dup = findDuplicate(recipes || [], { url: draft.source?.url, title: draft.title });
-    return <ReviewForm recipe={draft} recipes={recipes || []} onSave={save} onDiscard={discard} busy={saving}
-      dupWarning={dup ? <>{dup.why === "url" ? "Det här receptet finns redan, från samma länk: " : "Det finns redan ett recept som verkar vara samma: "}<Link href={`/recept/${dup.id}`}>{dup.title}</Link>. Spara bara om ni vill ha båda.</> : null} />;
+    return (
+      <>
+        <ClaudeEdit recipe={draft} recipes={recipes || []} onResult={(r) => { setDraft(r); setDraftVer((v) => v + 1); toast("Ändringen är klar att granska. Spara när du är nöjd."); }} />
+        <ReviewForm key={draftVer} recipe={draft} recipes={recipes || []} onSave={save} onDiscard={discard} busy={saving}
+          dupWarning={dup ? <>{dup.why === "url" ? "Det här receptet finns redan, från samma länk: " : "Det finns redan ett recept som verkar vara samma: "}<Link href={`/recept/${dup.id}`}>{dup.title}</Link>. Spara bara om ni vill ha båda.</> : null} />
+      </>
+    );
   }
 
   if (exists) {

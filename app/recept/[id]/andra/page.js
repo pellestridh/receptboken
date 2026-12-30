@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { useRecipes } from "@/components/useRecipes";
 import ReviewForm from "@/components/ReviewForm";
+import ClaudeEdit from "@/components/ClaudeEdit";
 import { useApp } from "@/components/Providers";
 
 export default function EditRecipe({ params }) {
@@ -13,8 +14,6 @@ export default function EditRecipe({ params }) {
   const { recipes } = useRecipes();
   const [recipe, setRecipe] = useState(null);
   const [version, setVersion] = useState(0);
-  const [ask, setAsk] = useState("");
-  const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [saving, setSaving] = useState(false);
   const [armDelete, setArmDelete] = useState(false);
@@ -24,18 +23,10 @@ export default function EditRecipe({ params }) {
 
   // Från Ändra kategorier på receptet: gå direkt till fälten.
   useEffect(() => {
-    if (recipe && window.location.hash === "#kategorier") setTimeout(() => document.getElementById("kategorier")?.scrollIntoView({ block: "start" }), 50);
+    const h = window.location.hash.slice(1);
+    if (recipe && ["kategorier", "for-hand"].includes(h)) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: "start" }), 50);
   }, [!!recipe]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function revise() {
-    if (!ask.trim()) return;
-    setBusy(true); setErr("");
-    try {
-      const d = await api(`/api/recipes/${id}/revise`, { method: "POST", json: { instruction: ask } });
-      setRecipe(d.recipe); setVersion((v) => v + 1); setAsk("");
-      toast("Ändringen är klar att granska. Spara när du är nöjd.");
-    } catch (e) { setErr(e.message); } finally { setBusy(false); }
-  }
   async function save(r) {
     setSaving(true);
     try {
@@ -61,16 +52,7 @@ export default function EditRecipe({ params }) {
 
   return (
     <>
-      <div className="panel narrow" style={{ marginTop: 0, marginBottom: "1.5rem" }}>
-        <h2 style={{ fontSize: "1.5rem" }}>Ändra med Claude</h2>
-        <p className="hint">Skriv vad som ska ändras, till exempel "mer citron och dill istället för persilja" eller "gör den för 6 personer och lite starkare".</p>
-        <textarea className="tin" id="ask-in" rows={3} value={ask} onChange={(e) => setAsk(e.target.value)} />
-        <div className="arow">
-          <button className="btn" type="button" disabled={busy || !ask.trim()} onClick={revise}>Ändra receptet</button>
-          {busy && <span className="muted"><span className="spinner" />Claude ändrar receptet …</span>}
-          {err && <span className="err">{err}</span>}
-        </div>
-      </div>
+      <ClaudeEdit id={id} recipe={recipe} recipes={recipes || []} onResult={(r) => { setRecipe(r); setVersion((v) => v + 1); toast("Ändringen är klar att granska. Spara när du är nöjd."); }} />
 
       <ReviewForm key={version} recipe={recipe} recipes={recipes || []} onSave={save} onDiscard={() => router.back()} busy={saving} saveLabel="Spara ändringarna" />
 
