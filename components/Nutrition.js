@@ -18,13 +18,14 @@ export default function Nutrition({ id, nutrition: initial, lightKcal, onChange 
       .finally(() => setBusy(false));
   };
   useEffect(() => {
-    if (initial || started.current) return;
+    // Saknas värdet, eller är det räknat med en äldre uträkning, räknas det fram på nytt.
+    if ((initial && initial.v >= 2) || started.current) return;
     started.current = true;
     run();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, initial]);
 
-  if (!n) {
+  if (!n || (busy && !(n.v >= 2))) {
     return (
       <section className="rsec"><h2>Näringsvärde per portion</h2>
         <div className="empty">{busy ? <><span className="spinner" />Räknar fram näringsvärdet …</> : <>{err || "Näringsvärdet kunde inte räknas fram."} <button className="link" type="button" onClick={run}>Försök igen</button></>}</div>
@@ -53,6 +54,16 @@ export default function Nutrition({ id, nutrition: initial, lightKcal, onChange 
           </div>
         </div>
       </div>
+      {n.breakdown?.length > 0 && (
+        <details className="nbreak">
+          <summary>Visa uträkningen</summary>
+          <p className="hint">Hela receptet, störst först. Räknat på det som äts: friteringsolja och marinad bara till den del som stannar i maten.</p>
+          <table className="usage">
+            <thead><tr><th>Ingrediens</th><th>Gram</th><th>kcal</th></tr></thead>
+            <tbody>{n.breakdown.map((b, i) => <tr key={i}><td>{b.name}{b.food ? <span className="muted"> · {b.food}</span> : <span className="muted"> · uppskattat</span>}</td><td>{b.grams}</td><td>{b.kcal}</td></tr>)}</tbody>
+          </table>
+        </details>
+      )}
       <p className="hint">{n.source === "livsmedelsverket" ? "Beräknat med Livsmedelsverkets livsmedelsdatabas." : "Uppskattat av Claude."} Värdena är ungefärliga.{" "}
         <button className="link" type="button" disabled={busy} onClick={run}>{busy ? "Räknar …" : "Räkna om"}</button></p>
     </section>

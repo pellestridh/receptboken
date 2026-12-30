@@ -1269,3 +1269,5 @@ table.usage td:nth-child(n+2), table.usage th:nth-child(n+2) { text-align: right
 @media print { .ingedit { display: none; } }
 .ce-other { background: var(--paper2, rgba(0,0,0,.04)); padding: .5rem .7rem; border-radius: 8px; }
 .ce-pick { display: grid; gap: .5rem; margin: .5rem 0; }
+.nbreak { margin-top: .8rem; }
+.nbreak summary { cursor: pointer; color: var(--accent); }
