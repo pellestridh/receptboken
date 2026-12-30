@@ -12,7 +12,7 @@ export const RELEASES = [
       "Ändra med Claude också när ett nytt recept granskas, innan det sparas.",
     ],
     battre: ["Flera ändringar med Claude i rad bygger vidare på varandra innan ni sparar.", "Noggrannare kalorier: friteringsolja, stekfett och marinad räknas bara till den del som stannar i maten, ben räknas inte, och felvalda livsmedel upptäcks. Under Näringsvärde finns Visa uträkningen med kalorier per ingrediens. Äldre värden räknas om när receptet öppnas."],
-    rattat: [] },
+    rattat: ["Hämta från ett annat recept tar med det andra receptets ingredienser exakt som i originalet, bara omräknade till rätt antal portioner. Det som ersätts tas bort även ur tips och serveringsförslag, och rubriken visar det nya."] },
   { version: "1.9", date: "2026-12-27", title: "Ta bort hushåll och recept från ICA",
     news: [
       "Inspiration till andra hushåll visar bara recept ni gett 4 eller 5 stjärnor.",
