@@ -8,8 +8,8 @@ export const maxDuration = 300;
 
 export async function POST(req, { params }) {
   try {
-    const { instruction, withId, draft } = await body(req);
-    if (!instruction?.trim() && !withId) throw new Error("Skriv vad som ska ändras.");
+    const { instruction, withId, withRecipe, draft } = await body(req);
+    if (!instruction?.trim() && !withId && !withRecipe) throw new Error("Skriv vad som ska ändras.");
     // "nytt" betyder ett recept som ännu inte är sparat: då skickas det med i anropet.
     let base = draft;
     if (params.id !== "nytt") {
@@ -26,6 +26,9 @@ export async function POST(req, { params }) {
       const [o] = await db()(`select body from recipes where id = $1 and deleted_at is null`, [withId]);
       if (!o) throw new Error("Det andra receptet finns inte.");
       other = o.body;
+    } else if (withRecipe?.groups) {
+      // Ett recept som just lästs in från en länk eller ett foto, utan att sparas.
+      other = withRecipe;
     }
     const text = instruction?.trim() || `Lägg till ${other.title} i receptet.`;
     const recipe = await reviseRecipe(base, text, other);

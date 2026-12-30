@@ -4,7 +4,7 @@ export const RELEASES = [
   { version: "1.10", date: "2026-12-30", title: "Ändra recept",
     news: [
       "Ändra ingredienser och steg för hand: tryck på Ändra vid Ingredienser, eller Ändra receptet.",
-      "Hämta en del från ett annat recept, till exempel rotselleripurén i stället för kokt potatis. Fungerar både för sparade och nya recept.",
+      "Hämta en del från ett annat recept, till exempel rotselleripurén i stället för kokt potatis. Det andra receptet kan vara ett av era, en länk eller ett foto, och det fungerar både när ni lägger till ett nytt recept och när ni ändrar ett gammalt.",
     ],
     nytt: [
       "Ändra ingredienser och steg för hand, en rad per ingrediens eller instruktion, med förhandsvisning direkt.",
